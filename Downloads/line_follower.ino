@@ -11,9 +11,7 @@
   #define Csensor A1
   #define Rsensor A2
   #define LED_PIN LED_BUILTIN
-  int sensor_1 = analogRead(A0);
-  int sensor_2 = analogRead(A1);
-  int sensor_3 = analogRead(A2);
+  
   int left,right;
   bool start = true;
   float kp = 0.05;
@@ -29,8 +27,8 @@
   const uint8_t SensorCount = 3;
   uint16_t sensorValues[SensorCount];
   int last_Turn = 0;
-  int min_Value[3] = 1023;
-  int max_Value[3] = 0;
+  int min_Value[3] = {1023};
+  int max_Value[3] = {0};
 
   void setup() {
       Serial.begin(9600);
@@ -47,6 +45,9 @@
       digitalWrite(STBY,HIGH);
       pinMode(LED_BUILTIN,OUTPUT);
 }
+  int sensor_1 = analogRead(A0);
+  int sensor_2 = analogRead(A1);
+  int sensor_3 = analogRead(A2); 
 
   void Output_on_monitor () {
     Serial.print("Sensor 1",sensor_1);
@@ -126,7 +127,7 @@
           //here is summarization of all 3 qalibrated sensors that got min and max value per each sensor and then we are coming to one variable that is like between lowest and highest value
             min_Value = (min_Value[1] + min_Value[2] + min_Value[3] / 3);
             max_Value = (max_Value[1] + max_Value[2] + max_Value[3] / 3);
-            threshold = (min_Value + max_Value / 2);
+            threshold = ((min_Value + max_Value) / 2);
 
           return threshold;
        }
